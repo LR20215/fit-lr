@@ -205,7 +205,6 @@ const recipes = [
 function createRecipeCards() {
     const container = document.getElementById('recipeGrid');
     container.innerHTML = '';
-
     recipes.forEach(recipe => {
         const card = document.createElement('div');
         card.className = 'recipe-card';
@@ -227,13 +226,13 @@ function showRecipe(recipe) {
             <span class="close">&times;</span>
             <h2>${recipe.title}</h2>
             <img src="${recipe.img}" style="width:100%; border-radius:12px; margin:15px 0;">
-            
+           
             <h3>Ingrédients</h3>
             <ul>${recipe.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
-            
+           
             <h3>Étapes de préparation</h3>
             <ol>${recipe.steps.map(s => `<li>${s}</li>`).join('')}</ol>
-            
+           
             <p><strong>Temps de préparation :</strong> ${recipe.prepTime}</p>
             <p><strong>Temps de cuisson :</strong> ${recipe.cookTime}</p>
             <p><strong>Température du four :</strong> ${recipe.ovenTemp}</p>
@@ -241,9 +240,19 @@ function showRecipe(recipe) {
         </div>
     `;
     document.body.appendChild(modal);
-
     modal.querySelector('.close').onclick = () => modal.remove();
     modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
 }
 
 document.addEventListener('DOMContentLoaded', createRecipeCards);
+
+// ==================== MENU BURGER ====================
+const burger = document.getElementById('burger');
+const menuMobile = document.getElementById('menu-mobile');
+
+if (burger && menuMobile) {
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        menuMobile.classList.toggle('active');
+    });
+}

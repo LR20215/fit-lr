@@ -3,7 +3,6 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: 'Roboto', sans-serif;
     background: #0a0a0a;
@@ -11,6 +10,7 @@ body {
     line-height: 1.7;
 }
 
+/* ==================== NAV & BURGER ==================== */
 nav {
     background: rgba(10, 10, 10, 0.95);
     backdrop-filter: blur(10px);
@@ -31,11 +31,16 @@ nav {
     text-shadow: 0 0 10px #ff4d4d;
 }
 
-nav ul {
+/* Menu Desktop */
+.menu-desktop {
     display: flex;
     list-style: none;
     gap: 1.8rem;
     flex-wrap: wrap;
+}
+
+.menu-desktop li {
+    list-style: none;
 }
 
 nav a {
@@ -50,7 +55,90 @@ nav a:hover {
     text-shadow: 0 0 8px #00f5ff;
 }
 
-/* Hero */
+/* Burger Button */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 32px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.burger-line {
+    width: 100%;
+    height: 3px;
+    background: #ff4d4d;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Menu Mobile */
+.menu-mobile {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(10px);
+    transition: left 0.4s ease;
+    z-index: 99;
+    padding-top: 90px;
+}
+
+.menu-mobile.active {
+    left: 0;
+}
+
+.menu-mobile-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 5%;
+}
+
+.menu-mobile-list li {
+    list-style: none;
+}
+
+.menu-mobile-list a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 500;
+    display: block;
+}
+
+/* Animation Burger quand ouvert */
+.burger.active .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.burger.active .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Responsive - Affichage du Burger */
+@media (max-width: 992px) {
+    .menu-desktop {
+        display: none;
+    }
+    
+    .burger {
+        display: flex;
+    }
+}
+
+/* ==================== LE RESTE DE TON CSS (inchangé) ==================== */
 .hero {
     background: linear-gradient(rgba(10,10,10,0.85), rgba(10,10,10,0.85)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b') center/cover no-repeat;
     height: 100vh;
@@ -61,7 +149,6 @@ nav a:hover {
     text-align: center;
     color: white;
 }
-
 .hero h1 {
     font-size: 5rem;
     background: linear-gradient(90deg, #ff4d4d, #00f5ff);
@@ -69,13 +156,11 @@ nav a:hover {
     -webkit-text-fill-color: transparent;
     margin-bottom: 1rem;
 }
-
 .hero p {
     font-size: 1.7rem;
     margin-bottom: 2.5rem;
     opacity: 0.9;
 }
-
 .btn {
     background: linear-gradient(45deg, #ff4d4d, #00f5ff);
     color: white;
@@ -87,23 +172,19 @@ nav a:hover {
     transition: all 0.4s;
     box-shadow: 0 0 20px rgba(255, 77, 77, 0.4);
 }
-
 .btn:hover {
     transform: scale(1.08) translateY(-5px);
     box-shadow: 0 0 30px rgba(0, 245, 255, 0.6);
 }
-
 section {
     padding: 100px 5%;
     max-width: 1200px;
     margin: 0 auto;
 }
-
 h1, h2 {
     color: #ffffff;
     margin-bottom: 2rem;
 }
-
 h2 {
     font-size: 2.8rem;
     text-align: center;
@@ -111,7 +192,6 @@ h2 {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-
 .card {
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,77,77,0.2);
@@ -120,14 +200,12 @@ h2 {
     margin-bottom: 2.5rem;
     backdrop-filter: blur(8px);
 }
-
 /* Recettes */
 .recipe-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
 }
-
 .recipe-card {
     background: rgba(255,255,255,0.06);
     border-radius: 16px;
@@ -136,25 +214,21 @@ h2 {
     transition: 0.4s;
     cursor: pointer;
 }
-
 .recipe-card:hover {
     transform: translateY(-10px);
     border-color: #00f5ff;
     box-shadow: 0 0 25px rgba(0, 245, 255, 0.3);
 }
-
 .recipe-card img {
     width: 100%;
     height: 200px;
     object-fit: cover;
 }
-
 .recipe-card h3 {
     padding: 15px;
     text-align: center;
     font-size: 1.3rem;
 }
-
 /* Modal */
 .modal {
     position: fixed;
@@ -166,7 +240,6 @@ h2 {
     justify-content: center;
     z-index: 1000;
 }
-
 .modal-content {
     background: #1a1a1a;
     max-width: 720px;
@@ -178,7 +251,6 @@ h2 {
     border: 1px solid #ff4d4d;
     position: relative;
 }
-
 .close {
     position: absolute;
     top: 15px;
@@ -187,17 +259,14 @@ h2 {
     cursor: pointer;
     color: #ff4d4d;
 }
-
 .modal-content h2 {
     color: #00f5ff;
     margin-bottom: 20px;
 }
-
 .modal-content h3 {
     margin: 25px 0 12px;
     color: #ff4d4d;
 }
-
 footer {
     text-align: center;
     padding: 50px 20px;

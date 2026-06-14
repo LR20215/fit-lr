@@ -7,10 +7,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+    
     <nav>
         <div class="logo">Fit'LR</div>
-        <ul>
+        
+        <!-- Menu Desktop -->
+        <ul class="menu-desktop">
             <li><a href="index.html">Accueil</a></li>
             <li><a href="minceur.html">Minceur</a></li>
             <li><a href="prise-masse.html">Prise de Masse</a></li>
@@ -20,6 +22,27 @@
             <li><a href="conseils-salle.html">Conseils Salle</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
+
+        <!-- Burger Button -->
+        <button class="burger" id="burger" aria-label="Menu">
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </button>
+
+        <!-- Menu Mobile -->
+        <div class="menu-mobile" id="menu-mobile">
+            <ul class="menu-mobile-list">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="minceur.html">Minceur</a></li>
+                <li><a href="prise-masse.html">Prise de Masse</a></li>
+                <li><a href="musculation.html">Musculation</a></li>
+                <li><a href="conseils.html">Conseils Produits</a></li>
+                <li><a href="recettes.html">Recettes</a></li>
+                <li><a href="conseils-salle.html">Conseils Salle</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
     </nav>
 
     <header class="hero">
@@ -28,5 +51,6 @@
         <a href="minceur.html" class="btn">Commencer ma transformation</a>
     </header>
 
+    <script src="script.js"></script>
 </body>
 </html>
